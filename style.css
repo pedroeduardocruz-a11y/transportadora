@@ -1,0 +1,205 @@
+/* ==========================================
+   1. VARIÁVEIS DE CORES E CONFIGURAÇÕES GERAIS
+   ========================================== */
+:root {
+    --primary: #1e293b;     /* Azul escuro (Sidebar) */
+    --secondary: #2563eb;   /* Azul royal (Botões e Destaques) */
+    --success: #16a34a;     /* Verde (Status Entregue) */
+    --warning: #ca8a04;     /* Amarelo/Laranja (Status Pendente) */
+    --background: #f8fafc;  /* Cinza bem claro (Fundo da página) */
+    --text: #334155;        /* Cinza escuro (Texto principal) */
+}
+
+/* Reset básico para garantir que o layout fique igual em qualquer navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* O body vira um container Flex para alinhar a Sidebar ao lado do Conteúdo */
+body {
+    background-color: var(--background);
+    color: var(--text);
+    display: flex;
+    height: 100vh;
+    overflow: hidden; /* Evita barras de rolagem duplas na tela cheia */
+}
+
+/* ==========================================
+   2. SIDEBAR (BARRA LATERAL ESQUERDA)
+   ========================================== */
+aside {
+    width: 260px;
+    background-color: var(--primary);
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+aside h1 {
+    font-size: 1.5rem;
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #334155;
+}
+
+/* Botões do Menu da Sidebar */
+aside nav button {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    width: 100%;
+    text-align: left;
+    padding: 12px;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Efeito de passar o mouse e botão ativo */
+aside nav button.active, 
+aside nav button:hover {
+    background-color: var(--secondary);
+    color: white;
+}
+
+/* ==========================================
+   3. ÁREA PRINCIPAL E CARDS DE RESUMO
+   ========================================== */
+main {
+    flex: 1;               /* Ocupa todo o espaço restante da tela */
+    padding: 30px;
+    overflow-y: auto;      /* Cria barra de rolagem apenas nesta área, se necessário */
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+/* Grid para os cartões de indicadores ficarem responsivos */
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+    font-size: 0.9rem;
+    color: #64748b;
+    text-transform: uppercase;
+}
+
+.card p {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* ==========================================
+   4. BLOCOS DE CONTEÚDO E FORMULÁRIOS
+   ========================================== */
+.content-box {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+/* Formulário inteligente em Grid (fica em linha no PC, quebra em lista no celular) */
+form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    align-items: end; /* Alinha o botão com a base dos inputs */
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+input, select, button.btn-submit {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: var(--secondary); /* Destaca o campo ao clicar */
+}
+
+button.btn-submit {
+    background-color: var(--secondary);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+button.btn-submit:hover {
+    background-color: #1d4ed8;
+}
+
+/* ==========================================
+   5. TABELA DE ENTREGAS E BADGES (STATUS)
+   ========================================== */
+table {
+    width: 100%;
+    border-collapse: collapse; /* Remove espaços duplos nas bordas */
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background-color: #f1f5f9;
+    color: #475569;
+    font-weight: 600;
+}
+
+/* Estilização das tags coloridas de Status */
+.badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: white;
+    display: inline-block;
+}
+
+.badge.pendente { background-color: var(--warning); }
+.badge.em-transito { background-color: var(--secondary); }
+.badge.entregue { background-color: var(--success); }

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogiTech - Sistema de Transportadora</title>
+    <style>
+        /* --- ESTILOS CSS --- */
+        :root {
+            --primary: #1e293b;
+            --secondary: #2563eb;
+            --success: #16a34a;
+            --warning: #ca8a04;
+            --background: #f8fafc;
+            --text: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Sidebar */
+        aside {
+            width: 260px;
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        aside h1 {
+            font-size: 1.5rem;
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #334155;
+        }
+
+        aside nav button {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            width: 100%;
+            text-align: left;
+            padding: 12px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        aside nav button.active, aside nav button:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        /* Container Principal */
+        main {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        header {
+            margin-bottom: 30px;
+        }
+
+        /* Cards de Resumo */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            font-size: 0.9rem;
+            color: #64748b;
+            text-transform: uppercase;
+        }
+
+        .card p {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Formulário e Tabela */
+        .content-box {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            align-items: end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        input, select, button.btn-submit {
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        button.btn-submit {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button.btn-submit:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* Tabela */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: #475569;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .badge.pendente { background-color: var(--warning); }
+        .badge.em-transito { background-color: var(--secondary); }
+        .badge.entregue { background-color: var(--success); }
+    </style>
+</head>
+<body>
+
+    <aside>
+        <h1>LogiTech</h1>
+        <nav>
+            <button class="active">🚚 Painel de Cargas</button>
+            <button>📍 Rastreamento</button>
+            <button>👥 Motoristas</button>
+            <button>📊 Relatórios</button>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <h1>Painel de Controle de Cargas</h1>
+            <p>Gerencie fretes, rotas e status de entrega em tempo real.</p>
+        </header>
+
+        <section class="cards-container">
+            <div class="card">
+                <h3>Total de Fretes</h3>
+                <p id="total-fretes">3</p>
+            </div>
+            <div class="card">
+                <h3>Faturamento</h3>
+                <p id="total-faturamento">R$ 6.700,00</p>
+            </div>
+            <div class="card">
+                <h3>Em Trânsito</h3>
+                <p id="total-transito" style="color: var(--secondary);">1</p>
+            </div>
+            <div class="card">
+                <h3>Entregues</h3>
+                <p id="total-entregues" style="color: var(--success);">1</p>
+            </div>
+        </section>
+
+        <section class="content-box">
+            <h2>Cadastrar Nova Carga / Entrega</h2>
+            <form id="form-carga">
+                <div class="form-group">
+                    <label>Cliente</label>
+                    <input type="text" id="cliente" required placeholder="Ex: Indústria Alfa">
+                </div>
+                <div class="form-group">
+                    <label>Destino</label>
+                    <input type="text" id="destino" required placeholder="Ex: São Paulo - SP">
+                </div>
+                <div class="form-group">
+                    <label>Valor do Frete (R$)</label>
+                    <input type="number" id="valor" required placeholder="Ex: 1500">
+                </div>
+                <div class="form-group">
+                    <label>Status Inicial</label>
+                    <select id="status">
+                        <option value="Pendente">Pendente</option>
+                        <option value="Em Trânsito">Em Trânsito</option>
+                        <option value="Entregue">Entregue</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Adicionar Carga</button>
+            </form>
+        </section>
+
+        <section class="content-box">
+            <h2>Lista de Entregas Atuais</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cód</th>
+                        <th>Cliente</th>
+                        <th>Destino</th>
+                        <th>Valor</th>
+                        <th>Status</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-cargas">
+                    </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script>
+        // Dados iniciais para simular um banco de dados
+        let cargas = [
+            { id: 101, cliente: "Mercado Central", destino: "Rio de Janeiro - RJ", valor: 2500, status: "Em Trânsito" },
+            { id: 102, cliente: "Tech Solutions", destino: "Belo Horizonte - MG", valor: 1200, status: "Pendente" },
+            { id: 103, cliente: "Fábrica de Calçados", destino: "Curitiba - PR", valor: 3000, status: "Entregue" }
+        ];
+
+        const form = document.getElementById('form-carga');
+        const tabela = document.getElementById('tabela-cargas');
+
+        // Função para renderizar as cargas na tabela e atualizar os cards
+        function atualizarPainel() {
+            tabela.innerHTML = '';
+            let faturamento = 0;
+            let transito = 0;
+            let entregues = 0;
+
+            cargas.forEach((carga) => {
+                faturamento += carga.valor;
+                if(carga.status === "Em Trânsito") transito++;
+                if(carga.status === "Entregue") entregues++;
+
+                // Transforma o status em classe CSS válida (ex: "Em Trânsito" -> "em-transito")
+                const classeStatus = carga.status.toLowerCase().replace(' ', '-');
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>#${carga.id}</td>
+                    <td>${carga.cliente}</td>
+                    <td>${carga.destino}</td>
+                    <td>R$ ${carga.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td>
+                    <td><span class="badge ${classeStatus}">${carga.status}</span></td>
+                    <td><button onclick="alterarStatus(${carga.id})" style="padding: 4px 8px; cursor:pointer; font-size:0.8rem;">Próximo Status</button></td>
+                `;
+                tabela.appendChild(tr);
+            });
+
+            // Atualiza os cards superiores
+            document.getElementById('total-fretes').innerText = cargas.length;
+            document.getElementById('total-faturamento').innerText = `R$ ${faturamento.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+            document.getElementById('total-transito').innerText = transito;
+            document.getElementById('total-entregues').innerText = entregues;
+        }
+
+        // Função para cadastrar nova carga
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const novoId = cargas.length > 0 ? cargas[cargas.length - 1].id + 1 : 101;
+            const novoCliente = document.getElementById('cliente').value;
+            const novoDestino = document.getElementById('destino').value;
+            const novoValor = parseFloat(document.getElementById('valor').value);
+            const novoStatus = document.getElementById('status').value;
+
+            cargas.push({
+                id: novoId,
+                cliente: novoCliente,
+                destino: novoDestino,
+                valor: novoValor,
+                status: novoStatus
+            });
+
+            form.reset();
+            atualizarPainel();
+        });
+
+        // Função para ciclar entre os status da carga
+        function alterarStatus(id) {
+            const carga = cargas.find(c => c.id === id);
+            if (carga) {
+                if (carga.status === "Pendente") carga.status = "Em Trânsito";
+                else if (carga.status === "Em Trânsito") carga.status = "Entregue";
+                else if (carga.status === "Entregue") carga.status = "Pendente";
+                atualizarPainel();
+            }
+        }
+
+        // Inicializa o app com os dados padrão ao carregar a página
+        atualizarPainel();
+    </script>
+</body>
+</html>
